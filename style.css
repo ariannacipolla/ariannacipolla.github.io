@@ -505,7 +505,7 @@ h3 {
 }
 
 /* la tesi magistrale occupa una colonna intera, le altre due si impilano accanto */
-.sheet:nth-child(2) {
+.sheet-linked {
     grid-row: span 2;
 }
 
@@ -600,6 +600,64 @@ h3 {
 .sheet-feature p.sheet-org {
     margin-bottom: 12px;
     font-size: 1.5rem;
+}
+
+/* esperienza attuale: foglio a tutta larghezza */
+.sheet-current {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 36px;
+    align-items: end;
+    padding: 36px 40px 34px;
+}
+
+.sheet-current h3 {
+    font-size: clamp(2rem, 3.2vw, 2.8rem);
+}
+
+.sheet-current p.sheet-org {
+    margin-bottom: 0;
+    font-size: 1.5rem;
+}
+
+.sheet p.sheet-address {
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+    .sheet-current {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 40px 26px 34px;
+    }
+}
+
+.sheet-current p.sheet-org {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #a100ff;
+}
+
+.org-logo {
+    height: 22px;
+    width: auto;
+}
+
+.org-logo-full {
+    display: block;
+    height: 36px;
+    width: auto;
+}
+
+.sheet-current .org-logo-full {
+    height: 30px;
 }
 
 .sheet p.sheet-lead {
